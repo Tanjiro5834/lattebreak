@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard | Latté Break</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <!-- Sidebar overlay (mobile) -->
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="closeSidebar()"></div>
+
+    <!-- ════════════════ SIDEBAR ════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-fallback"><i class="fas fa-mug-hot"></i></div>
+        <div class="sidebar-brand">
+          Latté Break
+          <small>Admin Console</small>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Main</div>
+      <nav>
+        <ul>
+          <li>
+            <a href="#" class="active" onclick="showView('dashboard', this)"
+              ><i class="fas fa-chart-pie"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="#" onclick="showView('products', this)"
+              ><i class="fas fa-box-open"></i> Products</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-section-label">Storefront</div>
+      <nav>
+        <ul>
+          <li>
+            <a href="index.html" target="_blank"
+              ><i class="fas fa-store"></i> View Store</a
+            >
+          </li>
+          <li>
+            <a href="menu.html" target="_blank"
+              ><i class="fas fa-utensils"></i> View Menu</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Admin</div>
+            <div class="sidebar-user-role">Store Manager</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ════════════════ MAIN ════════════════ -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-hamburger" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Dashboard</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbarDate"></div>
+          <div class="topbar-badge" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="badge-dot"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── PAGE CONTENT ── -->
+      <div class="page-content">
+        <!-- ═══════════ DASHBOARD VIEW ═══════════ -->
+        <div class="view active" id="view-dashboard">
+          <div class="section-header">
+            <div>
+              <h2>Good morning ☕</h2>
+              <p>Here's what's brewing at Latté Break</p>
+            </div>
+            <button
+              class="btn btn-primary"
+              onclick="
+                showView(
+                  'products',
+                  document.querySelector('.sidebar nav ul li:nth-child(2) a'),
+                )
+              ">
+              <i class="fas fa-plus"></i> Add Product
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <!-- Dashboard Widgets -->
+          <div class="dashboard-grid">
+            <!-- Category Breakdown -->
+            <div class="widget">
+              <div class="widget-title">Products by Category</div>
+              <div id="categoryBreakdown"></div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="widget">
+              <div class="widget-title">Quick Actions</div>
+              <div class="quick-actions">
+                <button
+                  class="qa-btn"
+                  onclick="
+                    showView(
+                      'products',
+                      document.querySelector(
+                        '.sidebar nav ul li:nth-child(2) a',
+                      ),
+                    );
+                    setTimeout(openAddModal, 200);
+                  ">
+                  <i class="fas fa-plus-circle"></i> Add Product
+                </button>
+                <a class="qa-btn" href="menu.html" target="_blank">
+                  <i class="fas fa-eye"></i> View Menu
+                </a>
+                <button class="qa-btn" onclick="exportProducts()">
+                  <i class="fas fa-file-export"></i> Export CSV
+                </button>
+                <button
+                  class="qa-btn"
+                  onclick="
+                    showView(
+                      'products',
+                      document.querySelector(
+                        '.sidebar nav ul li:nth-child(2) a',
+                      ),
+                    )
+                  ">
+                  <i class="fas fa-boxes"></i> All Products
+                </button>
+              </div>
+
+              <div style="margin-top: 1.4rem">
+                <div class="widget-title">Recently Added</div>
+                <div id="recentItems"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════ PRODUCTS VIEW ═══════════ -->
+        <div class="view" id="view-products">
+          <div class="section-header">
+            <div>
+              <h2>Products</h2>
+              <p>Manage your menu items</p>
+            </div>
+            <button class="btn btn-primary" onclick="openAddModal()">
+              <i class="fas fa-plus"></i> Add Product
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-toolbar">
+              <div class="table-toolbar-left">
+                <div class="search-field">
+                  <input
+                    type="text"
+                    id="productSearch"
+                    placeholder="Search products…"
+                    oninput="renderProductTable()" />
+                  <i class="fas fa-search"></i>
+                </div>
+                <select
+                  class="filter-select"
+                  id="categoryFilter"
+                  onchange="renderProductTable()">
+                  <option value="">All Categories</option>
+                  <option value="coffee">☕ Coffee</option>
+                  <option value="frappe">🧋 Frappe</option>
+                  <option value="pastries">🥐 Pastries</option>
+                  <option value="pasta">🥗 Salads</option>
+                  <option value="sandwich">🥪 Sandwiches</option>
+                  <option value="rice-meals">🍽️ Rice Meals</option>
+                  <option value="sparkling-soda">🫧 Soda</option>
+                </select>
+                <select
+                  class="filter-select"
+                  id="statusFilter"
+                  onchange="renderProductTable()">
+                  <option value="">All Status</option>
+                  <option value="available">Available</option>
+                  <option value="unavailable">Unavailable</option>
+                </select>
+              </div>
+              <button
+                class="btn btn-secondary btn-sm"
+                onclick="exportProducts()">
+                <i class="fas fa-download"></i> Export
+              </button>
+            </div>
+
+            <div style="overflow-x: auto">
+              <table class="product-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th class="col-desc">Description</th>
+                    <th>Price</th>
+                    <th class="col-status">Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span id="tableCount">Loading…</span>
+              <span id="tableMeta"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end page-content -->
+    </div>
+    <!-- end main-wrap -->
+
+    <!-- ════════════════ ADD / EDIT MODAL ════════════════ -->
+    <div class="modal-backdrop" id="productModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalTitle">Add Product</h3>
+            <p id="modalSubtitle">Fill in the details below</p>
+          </div>
+          <button class="modal-close" onclick="closeProductModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <form id="productForm" onsubmit="saveProduct(event)">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">Product Name *</label>
+              <input
+                class="form-input"
+                type="text"
+                id="f_name"
+                placeholder="e.g. Spanish Latté"
+                required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select class="form-select" id="f_category" required>
+                <option value="">Select…</option>
+                <option value="coffee">☕ Coffee</option>
+                <option value="frappe">🧋 Frappe</option>
+                <option value="pastries">🥐 Pastries</option>
+                <option value="pasta">🥗 Salads</option>
+                <option value="sandwich">🥪 Sandwiches</option>
+                <option value="rice-meals">🍽️ Rice Meals</option>
+                <option value="sparkling-soda">🫧 Soda</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="f_status">
+                <option value="available">Available</option>
+                <option value="unavailable">Unavailable</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Price (Medium / Single) *</label>
+              <input
+                class="form-input"
+                type="text"
+                id="f_price"
+                placeholder="e.g. ₱140"
+                required />
+              <span class="form-hint">e.g. ₱140 or ₱140 (M) / ₱160 (L)</span>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label">Product Image</label>
+              <!-- Hidden real file input -->
+              <input
+                type="file"
+                id="f_image_file"
+                accept="image/*"
+                style="display: none"
+                onchange="handleFileUpload(event)" />
+              <!-- Clickable upload zone -->
+              <div
+                class="img-upload-zone"
+                id="imgUploadZone"
+                onclick="document.getElementById('f_image_file').click()">
+                <div class="img-upload-zone-inner" id="imgUploadInner">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <span>Click to upload image</span>
+                  <small>JPG, PNG, WEBP — any size</small>
+                </div>
+              </div>
+              <!-- URL fallback -->
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  margin-top: 0.5rem;
+                ">
+                <div
+                  style="
+                    flex: 1;
+                    height: 1px;
+                    background: var(--warm-beige);
+                  "></div>
+                <span
+                  style="
+                    font-family: &quot;Cormorant Garamond&quot;, serif;
+                    font-size: 0.72rem;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    color: var(--text-faint);
+                  "
+                  >or paste URL</span
+                >
+                <div
+                  style="
+                    flex: 1;
+                    height: 1px;
+                    background: var(--warm-beige);
+                  "></div>
+              </div>
+              <input
+                class="form-input"
+                type="text"
+                id="f_image_url"
+                placeholder="images/coffeeee.jpg"
+                oninput="handleUrlInput()"
+                style="margin-top: 0.5rem" />
+              <!-- Hidden field that holds the final value (dataURL or path) -->
+              <input type="hidden" id="f_image" />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label">Description</label>
+              <textarea
+                class="form-textarea"
+                id="f_desc"
+                placeholder="A brief description of the item…"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeProductModal()">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="modalSaveBtn">
+              <i class="fas fa-check"></i> Save Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ════════════════ DELETE MODAL ════════════════ -->
+    <div class="modal-backdrop delete-modal" id="deleteModal">
+      <div class="modal-box">
+        <div class="delete-icon"><i class="fas fa-trash-alt"></i></div>
+        <h3>Delete Product?</h3>
+        <p id="deleteModalMsg">This action cannot be undone.</p>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeDeleteModal()">
+            Cancel
+          </button>
+          <button class="btn btn-danger" onclick="confirmDelete()">
+            <i class="fas fa-trash-alt"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ TOAST CONTAINER ════════════════ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ════════════════ SCRIPTS ════════════════ -->
+    <script src="/dashboard.js"></script>
+  </body>
+</html>

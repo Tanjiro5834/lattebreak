@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Latté Break — Coffee Shop</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <div class="hamburger-menu" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </div>
+          <a href="index.html">
+            <img src="../images/logo.png" alt="Latté Break Logo" class="logo" />
+          </a>
+          <div class="logo-text">Latté Break</div>
+        </div>
+        <ul>
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span>Explore</span>
+        <button
+          class="close-btn"
+          onclick="closeSidebar()"
+          aria-label="Close sidebar">
+          <img src="images/close-icon.png" alt="Close" class="close-icon" />
+        </button>
+      </div>
+      <ul>
+        <li><a href="menu.html?category=coffee">☕ Coffee</a></li>
+        <li><a href="menu.html?category=frappe">🧋 Frappe</a></li>
+        <li><a href="menu.html?category=pastries">🥐 Pastries</a></li>
+        <li><a href="menu.html?category=pasta">🥗 Salads</a></li>
+        <li><a href="menu.html?category=sandwich">🥪 Sandwiches</a></li>
+        <li><a href="menu.html?category=rice-meals">🍽️ Rice Meals</a></li>
+        <li><a href="menu.html?category=sparkling-soda">🫧 Sodas</a></li>
+      </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Est. 2024 · Cavite City</span>
+        <h1>Where every<br /><em>sip slows</em><br />the world down.</h1>
+        <p>Game on, brewed right — coffee, billiards & good vibes.</p>
+        <a href="menu.html" class="hero-btn">Explore Our Menu</a>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Photo Gallery -->
+      <section style="padding: 4rem 0 2rem">
+        <div class="section-label">
+          <span class="eyebrow">At a Glance</span>
+          <h2>Come on in.</h2>
+          <div class="section-divider">
+            <div class="divider-dot"></div>
+            <div class="divider-dot"></div>
+            <div class="divider-dot"></div>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <img src="../images/collage 1.jpg" alt="Best Seller Coffee" />
+          </div>
+          <div class="feature">
+            <img src="../images/collage 2.jpg" alt="Cozy Shop Interior" />
+          </div>
+          <div class="feature">
+            <img src="../images/collage 3.jpg" alt="Happy Customer" />
+          </div>
+          <div class="feature">
+            <img src="../images/collage 4.jpg" alt="Cozy Shop Interior" />
+          </div>
+          <div class="feature">
+            <img src="../images/collage 5.jpg" alt="Our Space" />
+          </div>
+          <div class="feature">
+            <img src="../images/collage 6.jpg" alt="Our Space" />
+          </div>
+          <div class="feature">
+            <img src="../images/collage 7.jpg" alt="Our Space" />
+          </div>
+        </div>
+      </section>
+
+      <!-- About Strip -->
+      <section style="padding: 2rem 0 4rem">
+        <div class="perks-strip">
+          <h2>Your home away from home.</h2>
+          <div class="perks-grid">
+            <div class="perk-item">
+              <span class="perk-icon">❄️</span
+              ><span class="perk-text">Air-conditioned & always cool</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">📸</span
+              ><span class="perk-text">Instagrammable corners everywhere</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🎱</span
+              ><span class="perk-text">Billiards table — free to play</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">☕</span
+              ><span class="perk-text">Specialty coffee crafted with care</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🥐</span
+              ><span class="perk-text"
+                >Fresh, mouth-watering pastries daily</span
+              >
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🌿</span
+              ><span class="perk-text">Relaxing, laid-back ambiance</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">💑</span
+              ><span class="perk-text">Perfect for hangouts or dates</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🐶</span
+              ><span class="perk-text"
+                >Pet friendly — bring your fur baby!</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section style="text-align: center; padding: 1rem 0 3rem">
+        <p
+          style="
+            font-family: &quot;Cormorant Garamond&quot;, serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--caramel);
+            margin-bottom: 1rem;
+          ">
+          Ready to visit?
+        </p>
+        <a href="contact.html" class="hero-btn" style="display: inline-block"
+          >Find Us</a
+        >
+      </section>
+    </main>
+
+    <div class="vertical-brand">Latté Break</div>
+
+    <footer>
+      <div class="social-icons">
+        <a
+          href="https://www.facebook.com/profile.php?id=61567094948266"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a
+          href="https://www.instagram.com/lattebreak.cafe/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <p>&copy; 2024 Latté Break. All rights reserved.</p>
+    </footer>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

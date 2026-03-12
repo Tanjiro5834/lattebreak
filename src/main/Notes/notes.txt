@@ -1,0 +1,14 @@
+CREATE DATABASE latte_break;
+
+CREATE TABLE products (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    category VARCHAR(100), -- coffee, pastries, etc.
+    price VARCHAR(100),    -- to hold "₱140 (M) / ₱160 (L)"
+    image_url VARCHAR(255)
+);
+
+-- Sample data to get started
+INSERT INTO products (name, description, category, price, image_url) 
+VALUES ('Spanish Latte', 'Rich espresso with condensed milk', 'coffee', '₱140 (M) / ₱160 (L)', 'images/spanish-latte.jpg');

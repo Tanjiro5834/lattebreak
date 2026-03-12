@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu | Latté Break</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <a href="index.html">
+            <img src="images/logo.png" alt="Latté Break Logo" class="logo" />
+          </a>
+          <div class="logo-text">Latté Break</div>
+        </div>
+        <ul>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link active">Menu</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="menu">
+        <div class="section-label" style="padding-top: 2rem">
+          <span class="eyebrow">What we're brewing</span>
+          <h2>Our Menu</h2>
+          <div class="section-divider">
+            <div class="divider-dot"></div>
+            <div class="divider-dot"></div>
+            <div class="divider-dot"></div>
+          </div>
+        </div>
+        <p>
+          Carefully curated selections made with the finest ingredients —
+          something for every craving, every mood.
+        </p>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+          <button class="tab-btn active" onclick="filterByTab('all', this)">
+            All
+          </button>
+          <button class="tab-btn" onclick="filterByTab('coffee', this)">
+            ☕ Coffee
+          </button>
+          <button class="tab-btn" onclick="filterByTab('frappe', this)">
+            🧋 Frappe
+          </button>
+          <button class="tab-btn" onclick="filterByTab('pastries', this)">
+            🥐 Pastries
+          </button>
+          <button class="tab-btn" onclick="filterByTab('pasta', this)">
+            🥗 Salads
+          </button>
+          <button class="tab-btn" onclick="filterByTab('sandwich', this)">
+            🥪 Sandwiches
+          </button>
+          <button class="tab-btn" onclick="filterByTab('rice-meals', this)">
+            🍽️ Rice Meals
+          </button>
+          <button class="tab-btn" onclick="filterByTab('sparkling-soda', this)">
+            🫧 Soda
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+          <input
+            type="text"
+            placeholder="Search menu…"
+            aria-label="Search menu" />
+          <button aria-label="Search"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="menu-grid">
+          <!-- ── Coffee ── -->
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Spanish Latté" />
+            <h3>Spanish Latté</h3>
+            <p>
+              Smooth espresso with steamed milk and sweetened condensed milk for
+              a rich, indulgent finish.
+            </p>
+            <div class="price">₱140 (M) / ₱160 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Caramel Macchiato" />
+            <h3>Caramel Macchiato</h3>
+            <p>
+              Bold espresso layered with vanilla, steamed milk, and a luscious
+              caramel drizzle.
+            </p>
+            <div class="price">₱140 (M) / ₱160 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="French Vanilla" />
+            <h3>French Vanilla</h3>
+            <p>
+              Silky-smooth vanilla-infused coffee with a hint of sweetness and
+              comforting aroma.
+            </p>
+            <div class="price">₱140 (M) / ₱160 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Espresso" />
+            <h3>Espresso</h3>
+            <p>Strong, concentrated coffee served as a classic single shot.</p>
+            <div class="price">₱80</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Americano" />
+            <h3>Americano</h3>
+            <p>
+              A refreshing blend of espresso and water — available hot or iced.
+            </p>
+            <div class="price">₱100 (M) / ₱120 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="White Mocha" />
+            <h3>White Mocha</h3>
+            <p>
+              Espresso and white chocolate sauce blended with milk, hot or over
+              ice.
+            </p>
+            <div class="price">₱120 (M) / ₱140 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Salted Caramel" />
+            <h3>Salted Caramel</h3>
+            <p>A perfect balance of sweet caramel and a savory salt finish.</p>
+            <div class="price">₱120 (M) / ₱140 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Mocha" />
+            <h3>Mocha</h3>
+            <p>
+              Classic espresso-chocolate fusion — rich, comforting, and deeply
+              satisfying.
+            </p>
+            <div class="price">₱120 (M) / ₱140 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Hazelnut Latte" />
+            <h3>Hazelnut Latte</h3>
+            <p>
+              Espresso and milk infused with the rich, nutty flavor of hazelnut.
+            </p>
+            <div class="price">₱120 (M) / ₱140 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Short Bread Cookie" />
+            <h3>Short Bread Cookie</h3>
+            <p>
+              Cool and creamy coffee with the comforting, buttery taste of
+              shortbread.
+            </p>
+            <div class="price">₱130 (M) / ₱150 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="English Toffee" />
+            <h3>English Toffee</h3>
+            <p>
+              Sweet and buttery English toffee flavor in a delightful coffee
+              drink.
+            </p>
+            <div class="price">₱130 (M) / ₱150 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Cappuccino" />
+            <h3>Cappuccino</h3>
+            <p>
+              Classic espresso with perfectly frothed milk and a soft foam
+              crown.
+            </p>
+            <div class="price">₱140 (M) / ₱160 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Dark Choco" />
+            <h3>Dark Choco</h3>
+            <p>
+              Rich and intense dark chocolate infused into a warm, bold coffee.
+            </p>
+            <div class="price">₱140 (M) / ₱160 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/motcha.jpg" alt="Dirty Matcha" />
+            <h3>Dirty Matcha</h3>
+            <p>
+              Earthy matcha green tea combined with a shot of espresso and warm
+              milk.
+            </p>
+            <div class="price">₱140 (M) / ₱160 (L)</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Roasted Almonds" />
+            <h3>Roasted Almonds</h3>
+            <p>
+              Crunchy, lightly salted almonds roasted to perfection — a
+              wholesome companion.
+            </p>
+            <div class="price">₱90</div>
+          </div>
+          <div class="menu-item" data-category="coffee">
+            <img src="images/coffeeee.jpg" alt="Short Bread Cookies" />
+            <h3>Short Bread Cookies</h3>
+            <p>
+              Buttery, melt-in-your-mouth cookies that pair perfectly with any
+              coffee.
+            </p>
+            <div class="price">₱85</div>
+          </div>
+
+          <!-- ── Pastries ── -->
+          <div class="menu-item" data-category="pastries">
+            <img src="images/biscof.jpg" alt="Biscoff" />
+            <h3>Biscoff</h3>
+            <p>
+              Buttery, caramelized cookie goodness — melt-in-your-mouth
+              perfection.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/nutella.jpg" alt="Nutella" />
+            <h3>Nutella</h3>
+            <p>
+              Rich and creamy chocolate hazelnut spread on a beautiful pastry
+              base.
+            </p>
+            <div class="price">₱140</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/nutella alcapone.jpg" alt="Nutella Alcapone" />
+            <h3>Nutella Alcapone</h3>
+            <p>
+              Decadent pastry topped with Nutella and crushed almonds — sweet
+              meets crunch.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/matcha.jpg" alt="Matcha Pastry" />
+            <h3>Matcha</h3>
+            <p>
+              Soft pastry infused with premium matcha — earthy flavor with
+              subtle sweetness.
+            </p>
+            <div class="price">₱140</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/oreo.jpg" alt="Oreo Locco" />
+            <h3>Oreo Locco</h3>
+            <p>
+              Crushed Oreo baked into a rich, chocolatey treat — best with milk
+              or coffee.
+            </p>
+            <div class="price">₱135</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/break croffle.jpg" alt="Bread Croffle" />
+            <h3>Bread Croffle</h3>
+            <p>
+              Croissant meets waffle — crispy outside, soft inside, endlessly
+              customizable.
+            </p>
+            <div class="price">₱110</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/mango.jpg" alt="Mango Cheesecake" />
+            <h3>Mango Cheesecake</h3>
+            <p>
+              Buttery shortbread cheesecake infused with sweet, tropical mango.
+            </p>
+            <div class="price">₱100</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/strawberry.jpg" alt="Strawberry Cheesecake" />
+            <h3>Strawberry Cheesecake</h3>
+            <p>
+              Delicate shortbread cheesecake bursting with sweet, slightly tart
+              strawberry.
+            </p>
+            <div class="price">₱100</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/oreo (one).jpg" alt="Oreo Cheesecake" />
+            <h3>Oreo Cheesecake</h3>
+            <p>
+              Rich shortbread cheesecake studded with crushed Oreo pieces
+              throughout.
+            </p>
+            <div class="price">₱100</div>
+          </div>
+          <div class="menu-item" data-category="pastries">
+            <img src="images/blueberry.jpg" alt="Blueberry Cheesecake" />
+            <h3>Blueberry Cheesecake</h3>
+            <p>
+              Tender shortbread cheesecake dotted with juicy blueberries — a
+              coffee pairing dream.
+            </p>
+            <div class="price">₱100</div>
+          </div>
+
+          <!-- ── Salads ── -->
+          <div class="menu-item" data-category="pasta">
+            <img src="images/coleslaw salad.jpg" alt="Coleslaw Salad" />
+            <h3>Coleslaw Salad</h3>
+            <p>
+              Crisp shredded cabbage and carrots tossed in a creamy, tangy
+              dressing.
+            </p>
+            <div class="price">₱130</div>
+          </div>
+          <div class="menu-item" data-category="pasta">
+            <img
+              src="images/chicken macaroni salad.jpg"
+              alt="Chicken Macaroni Salad" />
+            <h3>Chicken Macaroni Salad</h3>
+            <p>
+              Tender chicken, al dente macaroni, crisp veggies in a luscious
+              creamy dressing.
+            </p>
+            <div class="price">₱130</div>
+          </div>
+
+          <!-- ── Frappe ── -->
+          <div class="menu-item" data-category="frappe">
+            <img src="images/milk tea 4.jpg" alt="Java Chip" />
+            <h3>Java Chip</h3>
+            <p>Chocolate chips blended into a rich, icy coffee frappe.</p>
+            <div class="price">₱150</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/milk tea 4.jpg" alt="Caramel Macchiato Frappe" />
+            <h3>Caramel Macchiato</h3>
+            <p>
+              Sweet caramel drizzle over blended espresso and milk — frozen
+              perfection.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/milk tea 4.jpg" alt="Hershey Delight" />
+            <h3>Hershey Delight</h3>
+            <p>
+              Chocolatey, creamy frappe inspired by everyone's favourite
+              chocolate.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/milk tea 4.jpg" alt="Cookies and Cream" />
+            <h3>Cookies and Cream</h3>
+            <p>
+              Crushed cookie pieces blended into a rich, milky frappe —
+              indulgent and refreshing.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/biscoff.png" alt="Biscoff Frappe" />
+            <h3>Biscoff Frappe</h3>
+            <p>Caramelized Biscoff blended into a creamy, spiced frappe.</p>
+            <div class="price">₱170</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img
+              src="images/milk tea 3.jpg"
+              alt="Caramel Coffee Jelly Frappe" />
+            <h3>Caramel Coffee Jelly</h3>
+            <p>
+              Sweet caramel, coffee jelly bites, and blended espresso in one
+              glass.
+            </p>
+            <div class="price">₱170</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/milk tea 2.png" alt="Matcha Frappe" />
+            <h3>Matcha Frappe</h3>
+            <p>
+              Premium matcha blended with ice and topped with whipped cream.
+            </p>
+            <div class="price">₱170</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/milk tea 1.jpg" alt="Strawberry and Cream" />
+            <h3>Strawberry and Cream</h3>
+            <p>Fruity strawberry frappe with a dreamy creamy topping.</p>
+            <div class="price">₱100</div>
+          </div>
+          <div class="menu-item" data-category="frappe">
+            <img src="images/coffeeee.jpg" alt="Milky Frappe" />
+            <h3>Milky Frappe</h3>
+            <p>
+              Delightfully creamy and smooth — a refreshing, fuss-free treat.
+            </p>
+            <div class="price">₱90 (M) / ₱100 (L)</div>
+          </div>
+
+          <!-- ── Sandwiches ── -->
+          <div class="menu-item" data-category="sandwich">
+            <img
+              src="images/clubhouse with cheesy fries.jpg"
+              alt="Clubhouse with Cheesy Fries" />
+            <h3>Clubhouse with Cheesy Fries</h3>
+            <p>
+              Classic layered clubhouse sandwich with ham, chicken, bacon, and a
+              side of cheesy fries.
+            </p>
+            <div class="price">₱180</div>
+          </div>
+          <div class="menu-item" data-category="sandwich">
+            <img
+              src="images/creamy carbonara with garlic bread.jpg"
+              alt="Creamy Carbonara" />
+            <h3>Creamy Carbonara with Garlic Bread</h3>
+            <p>
+              Al dente pasta in a velvety carbonara sauce, paired with warm
+              buttery garlic bread.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+
+          <!-- ── Sparkling Soda ── -->
+          <div class="menu-item" data-category="sparkling-soda">
+            <img src="images/strawberry soda pop.jpg" alt="Strawberry Pop" />
+            <h3>Strawberry Pop</h3>
+            <p>
+              Refreshing sparkling soda with a burst of sweet strawberry flavor.
+            </p>
+            <div class="price">₱90 (M) / ₱100 (L)</div>
+          </div>
+          <div class="menu-item" data-category="sparkling-soda">
+            <img src="images/green apple fiz.jpg" alt="Green Apple Fiz" />
+            <h3>Green Apple Fiz</h3>
+            <p>
+              Tangy green apple soda with a fizzy sparkle that refreshes your
+              senses.
+            </p>
+            <div class="price">₱90 (M) / ₱100 (L)</div>
+          </div>
+          <div class="menu-item" data-category="sparkling-soda">
+            <img src="images/lychee spritz.jpg" alt="Lychee Spiritz" />
+            <h3>Lychee Spiritz</h3>
+            <p>Exotic lychee flavor in a light, elegant sparkling drink.</p>
+            <div class="price">₱90 (M) / ₱100 (L)</div>
+          </div>
+          <div class="menu-item" data-category="sparkling-soda">
+            <img src="images/blueberry soda piz.jpg" alt="Blueberry Duzz" />
+            <h3>Blueberry Duzz</h3>
+            <p>Cool and sweet blueberry soda with a dazzling twist.</p>
+            <div class="price">₱90 (M) / ₱100 (L)</div>
+          </div>
+
+          <!-- ── Rice Meals ── -->
+          <div class="menu-item" data-category="rice-meals">
+            <img src="images/bacsilog.jpg" alt="Bacsilog" />
+            <h3>Bacsilog</h3>
+            <p>
+              Crispy bacon, garlic fried rice, and fried egg — the ultimate
+              Filipino comfort meal.
+            </p>
+            <div class="price">₱150</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img
+              src="images/chicken pastil with egg.jpg"
+              alt="Chicken Pastil" />
+            <h3>Chicken Pastil with Egg</h3>
+            <p>
+              Steamed rice topped with shredded chicken in savory broth, served
+              with egg.
+            </p>
+            <div class="price">₱140</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img src="images/pork siomai with egg.jpg" alt="Pork Siomai" />
+            <h3>Pork Siomai with Egg</h3>
+            <p>
+              Steamed pork and shrimp dumplings with a hard-boiled egg and
+              dipping sauce.
+            </p>
+            <div class="price">₱130</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img
+              src="images/beef overload french fries.jpg"
+              alt="Beef Overload Fries" />
+            <h3>Beef Overload Frenchfries</h3>
+            <p>
+              Crispy fries generously topped with seasoned ground beef, melted
+              cheese, and special sauce.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img
+              src="images/beef tapsilog with special atsara.jpg"
+              alt="Beef Tapsilog" />
+            <h3>Beef Tapsilog with Special Atsara</h3>
+            <p>
+              Marinated beef, garlic fried rice, fried egg, and zesty pickled
+              vegetables.
+            </p>
+            <div class="price">₱170</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img
+              src="images/caramel machiato w beef lasagna.jpg"
+              alt="Beef Lasagna" />
+            <h3>Caramel Macchiato w/ Beef Lasagna</h3>
+            <p>
+              Rich layered beef lasagna paired with a sweet, smooth caramel
+              macchiato.
+            </p>
+            <div class="price">₱220</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img src="images/cheese sticks.jpg" alt="Cheese Sticks" />
+            <h3>Cheese Sticks</h3>
+            <p>
+              Crispy golden rolls filled with gooey melted cheese — perfect for
+              sharing.
+            </p>
+            <div class="price">₱90</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img
+              src="images/cheese tuna pie with garlic bread.jpg"
+              alt="Cheese Tuna Pie" />
+            <h3>Cheese Tuna Pie with Garlic Bread</h3>
+            <p>
+              Savory pie filled with creamy tuna and cheese, served with toasted
+              garlic bread.
+            </p>
+            <div class="price">₱150</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img
+              src="images/home made tocino pork with egg and special atsara and suka.jpg"
+              alt="Tocino Pork" />
+            <h3>Homemade Tocino Pork with Egg & Atsara</h3>
+            <p>
+              Sweet, caramelized homemade tocino with egg and tangy pickled
+              vegetables.
+            </p>
+            <div class="price">₱160</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img src="images/longganisa with egg.jpg" alt="Longganisa" />
+            <h3>Longganisa with Egg</h3>
+            <p>
+              Pan-fried Filipino longganisa sausages with fried egg — a classic
+              all-day meal.
+            </p>
+            <div class="price">₱150</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img src="images/overload beef nachos.jpg" alt="Beef Nachos" />
+            <h3>Overload Beef Nachos</h3>
+            <p>
+              Crispy chips loaded with ground beef, melted cheese, salsa,
+              jalapeños, and sour cream.
+            </p>
+            <div class="price">₱180</div>
+          </div>
+          <div class="menu-item" data-category="rice-meals">
+            <img src="images/shanghai with egg.jpg" alt="Shanghai with Egg" />
+            <h3>Shanghai with Egg</h3>
+            <p>
+              Crispy lumpia shanghai with seasoned pork filling, served with a
+              fried egg.
+            </p>
+            <div class="price">₱140</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="vertical-brand">Latté Break</div>
+
+    <footer>
+      <div class="social-icons">
+        <a
+          href="https://www.facebook.com/profile.php?id=61567094948266"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a
+          href="https://www.instagram.com/lattebreak.cafe/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <p>&copy; 2024 Latté Break. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="menuModal" class="modal">
+      <div class="modal-content">
+        <button class="close-btn" aria-label="Close modal">
+          <img src="/images/close-icon.png" alt="Close" class="close-icon" />
+        </button>
+        <div class="modal-body">
+          <img id="modal-img" src="" alt="" />
+          <h3 id="modal-title"></h3>
+          <p id="modal-description"></p>
+          <div class="price" id="modal-price"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+    <script>
+      function filterByTab(category, btn) {
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterMenuByCategory(category);
+      }
+    </script>
+  </body>
+</html>
